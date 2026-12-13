@@ -14,6 +14,9 @@ from webdriver_manager.chrome import ChromeDriverManager
 def driver():
     chrome_options = Options()
     chrome_options.add_argument("--disable-features=PasswordLeakDetection")
+    chrome_options.add_argument("--headless=new")
+    chrome_options.add_argument("--no-sandbox")  # Отключает песочницу (ОБЯЗАТЕЛЬНО для Docker)
+    chrome_options.add_argument("--disable-dev-shm-usage") # Решает проблему с памятью в Docker
     chrome_options.add_experimental_option("prefs", {
         "credentials_enable_service": False,
         "profile.password_manager_enabled": False
