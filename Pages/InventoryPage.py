@@ -41,7 +41,7 @@ class InventoryPage(BasePage):
         return self
 
     def add_items_to_cart_and_return_objects(self, count=1):
-        items_list = self.driver.find_elements(*(self.INVENTORY_ITEM))
+        items_list = self.wait.until(EC.visibility_of_all_elements_located((self.INVENTORY_ITEM)))
         i = 0
         objects = []
         for el in items_list:
@@ -93,7 +93,7 @@ class InventoryPage(BasePage):
         return float_inventory_items_prices
 
     def click_sort_dropdown(self):
-        self.driver.find_element(*self.SORT_DROPDOWN).click()
+        self.wait.until(EC.visibility_of_element_located((self.SORT_DROPDOWN))).click()
         return self
 
     def sort_option_selector(self, option):

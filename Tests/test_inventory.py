@@ -1,13 +1,7 @@
-import time
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
-from Pages.LoginPage.Login import Login
-from Pages.base_page import BasePage
-from Pages.InventoryPage.InventoryPage import InventoryPage
-from selenium.webdriver.support.wait import WebDriverWait
-import pdb
-from Pages.ItemCart.ItemCard import ItemCard
+from Pages.Login import Login
+from Pages.InventoryPage import InventoryPage
+from Pages.ItemCard import ItemCard
 def test_add_items_to_cart_with_standard_user(driver):
     inventory_object = InventoryPage(driver)
     login = Login(driver)

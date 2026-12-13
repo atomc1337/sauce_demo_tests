@@ -1,15 +1,10 @@
-import time
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
-from Pages.LoginPage.Login import Login
-from Pages.InventoryPage.InventoryPage import InventoryPage
-from selenium.webdriver.support.wait import WebDriverWait
-from Pages.Cart.Cart import Cart
-from Pages.CheckoutPartOne.CheckoutPartOne import CheckoutPartOne
-import pdb
-from Pages.CheckoutPartTwo.CheckOutPartTwo import CheckoutPartTwo
-from Pages.ItemCart.ItemCard import ItemCard
+from Pages.Login import Login
+from Pages.InventoryPage import InventoryPage
+from Pages.Cart import Cart
+from Pages.CheckoutPartOne import CheckoutPartOne
+from Pages.CheckOutPartTwo import CheckoutPartTwo
+from Pages.ItemCard import ItemCard
 
 
 def test_click_cancel_button(driver):

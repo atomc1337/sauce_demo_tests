@@ -1,14 +1,9 @@
-from Pages.ItemCart import ItemCard
-import time
-from selenium.webdriver.common.by import By
+from Pages import ItemCard
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
-from Pages.LoginPage.Login import Login
-from Pages.base_page import BasePage
-from Pages.InventoryPage.InventoryPage import InventoryPage
-from selenium.webdriver.support.wait import WebDriverWait
-from Pages.Cart.Cart import Cart
-from Pages.ItemCart.ItemCard import ItemCard
+from Pages.Login import Login
+from Pages.InventoryPage import InventoryPage
+from Pages.Cart import Cart
+from Pages.ItemCard import ItemCard
 
 
 def test_click_continue_shopping(driver):
@@ -18,7 +13,7 @@ def test_click_continue_shopping(driver):
     login_object.login_with_standard_user()
     inventory_object.add_items_to_cart_and_return_objects()
     inventory_object.click_cart_icon_and_go_to_cart()
-    driver.find_element(*cart_object.CONTINUE_SHOPPING).click()
+    login_object.wait.until(EC.visibility_of(driver.find_element(*cart_object.CONTINUE_SHOPPING))).click()
     assert driver.current_url == inventory_object.INVENTORY_URL
 
 
@@ -28,6 +23,7 @@ def test_delete_item_from_cart(driver):
     cart = Cart(driver)
     login_object.login_with_standard_user()
     inventory_object.add_items_to_cart_and_return_objects()
+    #time.sleep(2)
     assert inventory_object.wait.until(EC.text_to_be_present_in_element(inventory_object.SHOPPING_CART_BADGE, "1"))
     inventory_object.click_cart_icon_and_go_to_cart()
     items = cart.get_cart_items()
