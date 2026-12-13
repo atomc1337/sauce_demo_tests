@@ -27,5 +27,5 @@ class Cart(BasePage):
         return self
 
     def get_cart_items(self):
-        items = self.driver.find_elements(*self.CART_ITEM)
+        items = self.wait.until(EC.visibility_of_all_elements_located((self.CART_ITEM)))
         return items

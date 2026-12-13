@@ -4,6 +4,8 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 
 
 
@@ -18,8 +20,8 @@ def driver():
     })
     chrome_options.add_argument("--incognito")
     chrome_options.add_argument("--disable-notifications")
-    driver = webdriver.Chrome(executable_path="C:\chromedriver-win64\chromedriver.exe", options=chrome_options)
-    #driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
+    #driver = webdriver.Chrome(executable_path="C:\chromedriver-win64\chromedriver.exe", options=chrome_options)
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
     driver.get("https://www.saucedemo.com/")
     driver.maximize_window()
     WebDriverWait(driver, 5).until(

@@ -1,12 +1,7 @@
-from Pages.ItemCart.ItemCard import ItemCard
-import time
-from selenium.webdriver.common.by import By
+from Pages.ItemCard import ItemCard
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
-from Pages.LoginPage.Login import Login
-from Pages.base_page import BasePage
-from Pages.InventoryPage.InventoryPage import InventoryPage
-from selenium.webdriver.support.wait import WebDriverWait
+from Pages.Login import Login
+from Pages.InventoryPage import InventoryPage
 
 
 def test_go_to_inventory_by_arrow(driver):

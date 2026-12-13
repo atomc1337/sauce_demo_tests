@@ -1,13 +1,7 @@
-import pdb
-import time
-
 import pytest
 
-from Pages.LoginPage.Login import Login
-from selenium.webdriver.common.by import By
+from Pages.Login import Login
 from selenium.webdriver.support import expected_conditions as EC
-from Pages.base_page import BasePage
-from selenium.webdriver.support.wait import WebDriverWait
 
 
 @pytest.mark.parametrize(
